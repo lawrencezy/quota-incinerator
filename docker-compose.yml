@@ -1,0 +1,8 @@
+services:
+  game:
+    build: .
+    image: quota-incinerator
+    container_name: quota-incinerator
+    ports:
+      - "8080:80"        # 左边是服务器端口，想用别的端口改左边
+    restart: unless-stopped

@@ -1,0 +1,2 @@
+/* 自托管标题字体：按 README「标题字体」一节生成 zcool.woff2 放在本目录，再把 index.html 里的 FONT_CSS 改成 'fonts/zcool.css' */
+@font-face{font-family:"ZCOOL QingKe HuangYou";src:url("zcool.woff2") format("woff2");font-display:swap}

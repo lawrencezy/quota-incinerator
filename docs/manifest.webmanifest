@@ -1,0 +1,31 @@
+{
+  "name": "额度焚化炉",
+  "short_name": "额度焚化炉",
+  "description": "手机竖屏就能玩的割草类生存小游戏：操控一团小火苗在电路板上走位，自动烧掉成群的 Bug 和报错，捡 Token 升级、选技能卡、打芯片 Boss、进化武器。",
+  "lang": "zh-CN",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b3b2b",
+  "theme_color": "#0b3b2b",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
