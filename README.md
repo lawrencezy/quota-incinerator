@@ -13,6 +13,28 @@
 
 在线试玩：https://lawrencezy.github.io/quota-incinerator/
 
+## v3 改动（实测后调的可玩性）
+
+用 `tools/playtest.js` 让机器人在手机尺寸浏览器里玩了几十局，按数据改的：
+
+- **Boss 不再是血牛**：Boss 在场超过 30 秒会「芯片过热」，受到的伤害每秒 +5%，Boss 血条上写着倍数；第一发火球锁定 Boss、穿过小怪；Boss 在场时小怪上限降到六成。以前满屏小怪时 98% 的伤害打在小怪身上，第二个 Boss 能打 4～6 分钟。
+- **最终 Boss 准时 15:00 出场**：到点时前一个 Boss 还没死，就被召回，宝箱照样留下。以前会一路顺延到 18 分钟。
+- **中期不那么陡**：刷怪上限涨得慢一点，敌人伤害成长降一点，受伤后无敌时间 0.5→0.6 秒，血少时多掉咖啡。
+- **更容易成型**：除了 0:50，4:30 和 9:30 也各来一个背宝箱的精英；附近的宝箱 1.5 秒后自己飞过来；基础拾取范围变大（64→84）。精英随机掉宝箱的概率随开过的宝箱数递减，防止后期爆箱。
+- **低画质**：掉帧降到低画质后不再画敌人影子。
+
+机器人（会躲但不如真人）的结果：存活时间中位数从约 5 分钟提到约 9 分钟，开始有通关的局。
+
+## 自动试玩
+
+```bash
+npm i playwright   # 或用系统里已装的 Playwright
+node tools/playtest.js 3 20 smart good   # 3 局、最多 20 分钟、按进化思路选卡、普通机器人
+node tools/playtest.js 1 20 random god   # 随便选卡、无敌：看火力跟不跟得上、Boss 打多久、每分钟掉多少血
+```
+
+改了难度相关的数值以后跑一下，对比每局活到几分钟、每个 Boss 打了多久、宝箱开了几个。
+
 ## 它吃什么资源
 
 - **纯静态网页，没有后端、没有数据库。** 整个游戏就是 `docs/index.html` 一个文件（约 178 KB，压缩传输后约 58 KB），图标和离线缓存是附加的小文件。
@@ -105,6 +127,8 @@ docker run -d --name quota-incinerator -p 8080:80 --restart unless-stopped quota
 | 刷怪数量和节奏 | `function director` 里的 `cap`、`rate` |
 | 难度曲线（敌人血量、伤害随时间增长） | `const hpMul`、`const dmMul`、`const thr` |
 | kill -9 定点打击 | `function director` 里的 `nStrike`；`function strike` |
+| Boss 过热（打久了受伤加成） | `const HEAT0`、`HEATK` |
+| 背宝箱的精英什么时候来 | `const ELITE_AT` |
 | Boss 血量、名字、招式 | `function spawnBoss` 的 `hp`；`const BOSSES`（`pat` 是招式表，`final` 是最终 Boss） |
 | 升级要多少 Token | `const xpFor` |
 | 武器数值、文案 | `const WD` |
